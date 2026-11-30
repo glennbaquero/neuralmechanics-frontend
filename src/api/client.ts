@@ -34,7 +34,7 @@ interface ErrorResponse {
   details?: FieldError[];
 }
 
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+async function request<ResponseBody>(path: string, options: RequestOptions = {}): Promise<ResponseBody> {
   const { method = 'GET', body, signal } = options;
   let response: Response;
   try {
@@ -55,7 +55,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     const message = errorBody.message ?? `Request failed (${response.status})`;
     throw new ApiError(response.status, message, errorBody.details);
   }
-  return data as T;
+  return data as ResponseBody;
 }
 
 const encode = encodeURIComponent;
