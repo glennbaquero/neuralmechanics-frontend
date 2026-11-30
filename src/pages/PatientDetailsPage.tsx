@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { api, ApiError } from '../api/client.ts';
 import ErrorAlert from '../components/ErrorAlert.tsx';
+import RiskAssessmentForm from '../components/RiskAssessmentForm.tsx';
 import VitalsForm from '../components/VitalsForm.tsx';
 import VitalsList from '../components/VitalsList.tsx';
 import { useApiResource } from '../hooks/useApiResource.ts';
 import { formatDate, fullName } from '../lib/format.ts';
+import { sortVisitsDesc } from '../lib/vitals.ts';
 import type { Visit } from '../types.ts';
 
 export default function PatientDetailsPage() {
@@ -31,6 +33,8 @@ export default function PatientDetailsPage() {
 
   const handleVisitAdded = (visit: Visit) => setData((current) => current && { ...current, visits: [visit, ...current.visits] });
 
+  const [latestVisit] = sortVisitsDesc(patient.visits);
+
   return (
     <>
       <Link to="/" className="back-link">
@@ -48,7 +52,16 @@ export default function PatientDetailsPage() {
         </code>
       </header>
       <div className="layout-2">
-        <VitalsForm patientId={patient.patientId} onAdded={handleVisitAdded} />
+        <div className="stack">
+          <VitalsForm patientId={patient.patientId} onAdded={handleVisitAdded} />
+          <RiskAssessmentForm
+            title="Risk assessment (latest visit)"
+            initialValues={{
+              age: patient.age,
+              systolicBloodPressure: latestVisit?.bloodPressure.systolic,
+            }}
+          />
+        </div>
         <VitalsList visits={patient.visits} />
       </div>
     </>

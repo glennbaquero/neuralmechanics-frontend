@@ -347,3 +347,50 @@ a {
   border: 1px solid currentColor;
   border-radius: 4px;
 }
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.risk-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+}
+
+.risk-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.risk-score {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.risk-level {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.risk-low {
+  color: #1e7b34;
+  background: #e6f4ea;
+}
+
+.risk-high {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.disclaimer {
+  margin: 0.85rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
