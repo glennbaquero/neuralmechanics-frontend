@@ -7,8 +7,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // Forward /api calls to the Express backend so the browser sees one origin.
     proxy: { '/api': { target: API_TARGET, changeOrigin: true } },
   },
-  test: { environment: 'node' },
 });
