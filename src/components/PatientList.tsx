@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { formatDate, formatDateTime, fullName } from '../lib/format.ts';
 import type { PatientSummary } from '../types.ts';
 
@@ -20,10 +21,12 @@ export default function PatientList({ patients }: PatientListProps) {
     <ul className="patient-list">
       {patients.map((patient) => (
         <li key={patient.patientId}>
-          <strong>{fullName(patient)}</strong>
-          <span className="muted">
-            Born {formatDate(patient.dateOfBirth)} ({patient.age} years) | {describeVisits(patient)}
-          </span>
+          <Link to={`/patients/${patient.patientId}`}>
+            <strong>{fullName(patient)}</strong>
+            <span className="muted">
+              Born {formatDate(patient.dateOfBirth)} ({patient.age} years) | {describeVisits(patient)}
+            </span>
+          </Link>
         </li>
       ))}
     </ul>
