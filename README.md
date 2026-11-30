@@ -94,3 +94,19 @@ The API endpoints used by the app are documented in
 ---
 
 ## Improvements if Given More Time
+
+1. There is no login screen yet. Once the backend has authentication, I would add sign in and
+   sign up pages, redirect signed-out users to sign in, and hide actions the user's role can't
+   do (for example, nurses wouldn't see the create patient form).
+2. Each form handles its own state and errors, so the same code is repeated in
+   `PatientForm`, `VitalsForm` and `RiskAssessmentForm`. I would pull that into a `useForm` hook
+   with Zod schemas shared with the backend, so errors like "systolic must be higher than
+   diastolic" show while typing instead of only after submitting.
+3. `useApiResource` is a small hand-written data loader with no caching, so going back to a
+   page always fetches it again. I would switch to TanStack Query to get caching, retries, and
+   lists that refresh after a visit is added.
+4. The patient list shows everyone on one page. I would add search by name and pagination, and
+   a simple chart of heart rate and blood pressure over time on the patient details page.
+5. The frontend has no tests. I would add component tests with Vitest and React Testing
+   Library, a few Playwright tests for creating a patient and recording a visit, and an
+   accessibility check of the forms with axe.
