@@ -62,12 +62,8 @@ const encode = encodeURIComponent;
 
 export const api = {
   listPatients: (options?: RequestOptions) => request<PatientSummary[]>('/patients', options),
-  getPatient: (patientId: string, options?: RequestOptions) =>
-    request<Patient>(`/patients/${encode(patientId)}`, options),
-  createPatient: (patient: NewPatient) =>
-    request<Patient>('/patients', { method: 'POST', body: patient }),
-  addVisit: (patientId: string, vitals: NewVisit) =>
-    request<Visit>(`/patients/${encode(patientId)}/visits`, { method: 'POST', body: vitals }),
-  assessRisk: (input: RiskInput) =>
-    request<RiskAssessment>('/risk-assessment', { method: 'POST', body: input }),
+  getPatient: (patientId: string, options?: RequestOptions) => request<Patient>(`/patients/${encode(patientId)}`, options),
+  createPatient: (patient: NewPatient) => request<Patient>('/patients', { method: 'POST', body: patient }),
+  addVisit: (patientId: string, vitals: NewVisit) => request<Visit>(`/patients/${encode(patientId)}/visits`, { method: 'POST', body: vitals }),
+  assessRisk: (input: RiskInput) => request<RiskAssessment>('/risk-assessment', { method: 'POST', body: input }),
 };
